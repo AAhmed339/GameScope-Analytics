@@ -171,6 +171,10 @@ The cleaned data, model and metrics are committed, so the app runs without the p
 
 CI runs lint, the unit tests, a reduced pipeline and the integration tests.
 
+## Power BI
+
+`dashboards/powerbi/` is a **build kit, not a PBIX**: DAX measures, Power Query M and a page plan. Export the CSVs with `python scripts/export_powerbi.py`.
+
 ## Deployment
 
 The app targets Streamlit Community Cloud (free): entry point `app/streamlit_app.py`, Python 3.12. The free

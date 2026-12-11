@@ -1,0 +1,24 @@
+// GameScope-Analytics — DAX measures (Power BI build kit, not a PBIX).
+// Relationships: fact_game[date_key] -> dim_date[date_key]; fact_game[developer_key] -> dim_developer;
+// bridge_game_genre[app_id] -> fact_game[app_id] and [genre_key] -> dim_genre (set cross-filter to Both);
+// bridge_game_category likewise with dim_category.
+
+Games = COUNTROWS ( fact_game )
+Successful Games = CALCULATE ( [Games], fact_game[successful] = 1 )
+Success Rate % = DIVIDE ( [Successful Games], [Games] )
+Free-to-Play % = DIVIDE ( CALCULATE ( [Games], fact_game[is_free] = 1 ), [Games] )
+Median Price = MEDIANX ( FILTER ( fact_game, fact_game[is_free] = 0 ), fact_game[price] )
+Total Reviews = SUM ( fact_game[reviews_total] )
+Positive Ratio % = DIVIDE ( SUM ( fact_game[positive] ), SUM ( fact_game[positive] ) + SUM ( fact_game[negative] ) )
+Avg Rating Lower Bound = AVERAGE ( fact_game[rating_lower_bound] )
+Median Playtime (h) = DIVIDE ( MEDIAN ( fact_game[median_playtime_min] ), 60 )
+Est. Owners (midpoint) = SUMX ( fact_game, ( fact_game[owners_low] + fact_game[owners_high] ) / 2 )
+Arabic Support % = DIVIDE ( CALCULATE ( [Games], fact_game[supports_arabic] = 1 ), [Games] )
+Success Rate (Arabic) % = CALCULATE ( [Success Rate %], fact_game[supports_arabic] = 1 )
+Success Rate (No Arabic) % = CALCULATE ( [Success Rate %], fact_game[supports_arabic] = 0 )
+Releases YoY % =
+VAR Cur = [Games]
+VAR Prev = CALCULATE ( [Games], dim_date[year] = MAX ( dim_date[year] ) - 1, ALL ( dim_date ) )
+RETURN DIVIDE ( Cur - Prev, Prev )
+Genre Rank (Success) = RANKX ( ALL ( dim_genre[genre] ), [Success Rate %], , DESC, DENSE )
+Developer Games = CALCULATE ( [Games], ALLEXCEPT ( fact_game, fact_game[developer_key] ) )

@@ -11,3 +11,4 @@ data/raw/*
 data/processed/*.db
 data/raw/*.part
 .DS_Store
+data/processed/powerbi/

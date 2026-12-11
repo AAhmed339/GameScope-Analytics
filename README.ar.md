@@ -58,4 +58,9 @@ pytest
 
 **أحمد مسفر الجابري**: محلل بيانات · ذكاء أعمال · ذكاء اصطناعي
 
+
+## Power BI
+
+المجلد `dashboards/powerbi/` **حزمة بناء وليس ملف PBIX**، ويضم مقاييس DAX وكود Power Query ومخطط الصفحات. صدّر الجداول بالأمر `python scripts/export_powerbi.py`.
+
 </div>
