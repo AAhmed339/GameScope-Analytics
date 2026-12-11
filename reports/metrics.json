@@ -1,0 +1,1379 @@
+{
+  "version": "1.0.0",
+  "fast_mode": false,
+  "random_state": 42,
+  "success_definition": {
+    "min_reviews": 500,
+    "min_positive_ratio": 0.75
+  },
+  "data_quality": {
+    "rows": 124146,
+    "duplicate_app_ids": 0,
+    "missing_names": 1,
+    "unparseable_release_dates": 0,
+    "games_without_reviews": 41195,
+    "price_above_100": 313,
+    "negative_prices": 0,
+    "owner_range_0_0": 23033,
+    "non_game_software": 1205,
+    "rows_after_cleaning": 122940
+  },
+  "sql_results": {
+    "market_kpis": [
+      {
+        "games": 122940,
+        "hits": 8011,
+        "hit_rate": 0.0652,
+        "free_share": 0.2121,
+        "avg_paid_price": 5.97,
+        "share_without_reviews": 0.3332,
+        "total_reviews": 148463839
+      }
+    ],
+    "releases_by_year": [
+      {
+        "year": 2010,
+        "releases": 255,
+        "avg_paid_price": 3.91,
+        "free_share": 0.102,
+        "hit_rate": 0.3451,
+        "yoy_growth": NaN,
+        "cumulative_releases": 255
+      },
+      {
+        "year": 2011,
+        "releases": 260,
+        "avg_paid_price": 4.4,
+        "free_share": 0.1077,
+        "hit_rate": 0.4269,
+        "yoy_growth": 0.0196,
+        "cumulative_releases": 515
+      },
+      {
+        "year": 2012,
+        "releases": 318,
+        "avg_paid_price": 4.5,
+        "free_share": 0.1101,
+        "hit_rate": 0.4811,
+        "yoy_growth": 0.2231,
+        "cumulative_releases": 833
+      },
+      {
+        "year": 2013,
+        "releases": 456,
+        "avg_paid_price": 4.22,
+        "free_share": 0.0965,
+        "hit_rate": 0.4912,
+        "yoy_growth": 0.434,
+        "cumulative_releases": 1289
+      },
+      {
+        "year": 2014,
+        "releases": 1494,
+        "avg_paid_price": 4.25,
+        "free_share": 0.083,
+        "hit_rate": 0.2771,
+        "yoy_growth": 2.2763,
+        "cumulative_releases": 2783
+      },
+      {
+        "year": 2015,
+        "releases": 2467,
+        "avg_paid_price": 4.67,
+        "free_share": 0.1111,
+        "hit_rate": 0.1852,
+        "yoy_growth": 0.6513,
+        "cumulative_releases": 5250
+      },
+      {
+        "year": 2016,
+        "releases": 4042,
+        "avg_paid_price": 4.77,
+        "free_share": 0.1376,
+        "hit_rate": 0.1517,
+        "yoy_growth": 0.6384,
+        "cumulative_releases": 9292
+      },
+      {
+        "year": 2017,
+        "releases": 5763,
+        "avg_paid_price": 4.98,
+        "free_share": 0.1451,
+        "hit_rate": 0.1019,
+        "yoy_growth": 0.4258,
+        "cumulative_releases": 15055
+      },
+      {
+        "year": 2018,
+        "releases": 7345,
+        "avg_paid_price": 4.99,
+        "free_share": 0.1555,
+        "hit_rate": 0.0821,
+        "yoy_growth": 0.2745,
+        "cumulative_releases": 22400
+      },
+      {
+        "year": 2019,
+        "releases": 7106,
+        "avg_paid_price": 5.28,
+        "free_share": 0.1552,
+        "hit_rate": 0.0882,
+        "yoy_growth": -0.0325,
+        "cumulative_releases": 29506
+      },
+      {
+        "year": 2020,
+        "releases": 8705,
+        "avg_paid_price": 5.33,
+        "free_share": 0.1682,
+        "hit_rate": 0.0872,
+        "yoy_growth": 0.225,
+        "cumulative_releases": 38211
+      },
+      {
+        "year": 2021,
+        "releases": 10969,
+        "avg_paid_price": 5.64,
+        "free_share": 0.2059,
+        "hit_rate": 0.0622,
+        "yoy_growth": 0.2601,
+        "cumulative_releases": 49180
+      },
+      {
+        "year": 2022,
+        "releases": 12190,
+        "avg_paid_price": 6.05,
+        "free_share": 0.2343,
+        "hit_rate": 0.0499,
+        "yoy_growth": 0.1113,
+        "cumulative_releases": 61370
+      },
+      {
+        "year": 2023,
+        "releases": 14493,
+        "avg_paid_price": 6.52,
+        "free_share": 0.2414,
+        "hit_rate": 0.047,
+        "yoy_growth": 0.1889,
+        "cumulative_releases": 75863
+      },
+      {
+        "year": 2024,
+        "releases": 19936,
+        "avg_paid_price": 6.78,
+        "free_share": 0.259,
+        "hit_rate": 0.0391,
+        "yoy_growth": 0.3756,
+        "cumulative_releases": 95799
+      },
+      {
+        "year": 2025,
+        "releases": 24861,
+        "avg_paid_price": 6.77,
+        "free_share": 0.2571,
+        "hit_rate": 0.0133,
+        "yoy_growth": 0.247,
+        "cumulative_releases": 120660
+      }
+    ],
+    "concentration_of_attention": [
+      {
+        "top_1pct_share": 0.8009,
+        "top_10pct_share": 0.978
+      }
+    ],
+    "genre_performance": [
+      {
+        "genre": "RPG",
+        "games": 21259,
+        "hit_rate": 0.0926,
+        "avg_positive_ratio": 0.7453,
+        "avg_paid_price": 8.16,
+        "reviews": 38794871
+      },
+      {
+        "genre": "Simulation",
+        "games": 24504,
+        "hit_rate": 0.0813,
+        "avg_positive_ratio": 0.7169,
+        "avg_paid_price": 8.16,
+        "reviews": 29708453
+      },
+      {
+        "genre": "Strategy",
+        "games": 22725,
+        "hit_rate": 0.0799,
+        "avg_positive_ratio": 0.7422,
+        "avg_paid_price": 7.65,
+        "reviews": 25146560
+      },
+      {
+        "genre": "Adventure",
+        "games": 45726,
+        "hit_rate": 0.0776,
+        "avg_positive_ratio": 0.7564,
+        "avg_paid_price": 6.56,
+        "reviews": 60155340
+      },
+      {
+        "genre": "Action",
+        "games": 46743,
+        "hit_rate": 0.0772,
+        "avg_positive_ratio": 0.7522,
+        "avg_paid_price": 6.58,
+        "reviews": 102160306
+      },
+      {
+        "genre": "Massively Multiplayer",
+        "games": 2563,
+        "hit_rate": 0.0757,
+        "avg_positive_ratio": 0.6388,
+        "avg_paid_price": 8.76,
+        "reviews": 14460689
+      },
+      {
+        "genre": "Racing",
+        "games": 4117,
+        "hit_rate": 0.0687,
+        "avg_positive_ratio": 0.7281,
+        "avg_paid_price": 11.84,
+        "reviews": 3881620
+      },
+      {
+        "genre": "Indie",
+        "games": 81746,
+        "hit_rate": 0.0629,
+        "avg_positive_ratio": 0.765,
+        "avg_paid_price": 5.47,
+        "reviews": 57758508
+      },
+      {
+        "genre": "Sports",
+        "games": 4925,
+        "hit_rate": 0.0589,
+        "avg_positive_ratio": 0.7164,
+        "avg_paid_price": 12.73,
+        "reviews": 4734429
+      },
+      {
+        "genre": "Free To Play",
+        "games": 12366,
+        "hit_rate": 0.0543,
+        "avg_positive_ratio": 0.7588,
+        "avg_paid_price": 5.28,
+        "reviews": 32929821
+      },
+      {
+        "genre": "Casual",
+        "games": 50886,
+        "hit_rate": 0.0433,
+        "avg_positive_ratio": 0.7667,
+        "avg_paid_price": 5.36,
+        "reviews": 19860147
+      },
+      {
+        "genre": "Early Access",
+        "games": 11324,
+        "hit_rate": 0.0393,
+        "avg_positive_ratio": 0.7202,
+        "avg_paid_price": 8.44,
+        "reviews": 7792035
+      }
+    ],
+    "price_band_outcomes": [
+      {
+        "price_band": "0 Free",
+        "games": 26072,
+        "hit_rate": 0.0356,
+        "avg_positive_ratio": 0.7549,
+        "share_with_10_reviews": 0.2745
+      },
+      {
+        "price_band": "1 <$5",
+        "games": 65682,
+        "hit_rate": 0.0556,
+        "avg_positive_ratio": 0.7571,
+        "share_with_10_reviews": 0.4951
+      },
+      {
+        "price_band": "2 $5-10",
+        "games": 19474,
+        "hit_rate": 0.0947,
+        "avg_positive_ratio": 0.7732,
+        "share_with_10_reviews": 0.5078
+      },
+      {
+        "price_band": "3 $10-20",
+        "games": 9373,
+        "hit_rate": 0.1319,
+        "avg_positive_ratio": 0.7633,
+        "share_with_10_reviews": 0.5693
+      },
+      {
+        "price_band": "4 $20-40",
+        "games": 1670,
+        "hit_rate": 0.188,
+        "avg_positive_ratio": 0.728,
+        "share_with_10_reviews": 0.5419
+      },
+      {
+        "price_band": "5 $40+",
+        "games": 669,
+        "hit_rate": 0.0493,
+        "avg_positive_ratio": 0.5694,
+        "share_with_10_reviews": 0.3468
+      }
+    ],
+    "top_genres_per_year": [
+      {
+        "year": 2018,
+        "genre": "Indie",
+        "releases": 5735,
+        "rnk": 1
+      },
+      {
+        "year": 2018,
+        "genre": "Casual",
+        "releases": 3351,
+        "rnk": 2
+      },
+      {
+        "year": 2018,
+        "genre": "Action",
+        "releases": 3161,
+        "rnk": 3
+      },
+      {
+        "year": 2019,
+        "genre": "Indie",
+        "releases": 5508,
+        "rnk": 1
+      },
+      {
+        "year": 2019,
+        "genre": "Casual",
+        "releases": 3073,
+        "rnk": 2
+      },
+      {
+        "year": 2019,
+        "genre": "Action",
+        "releases": 3010,
+        "rnk": 3
+      },
+      {
+        "year": 2020,
+        "genre": "Indie",
+        "releases": 6553,
+        "rnk": 1
+      },
+      {
+        "year": 2020,
+        "genre": "Casual",
+        "releases": 3887,
+        "rnk": 2
+      },
+      {
+        "year": 2020,
+        "genre": "Action",
+        "releases": 3701,
+        "rnk": 3
+      },
+      {
+        "year": 2021,
+        "genre": "Indie",
+        "releases": 7347,
+        "rnk": 1
+      },
+      {
+        "year": 2021,
+        "genre": "Casual",
+        "releases": 4794,
+        "rnk": 2
+      },
+      {
+        "year": 2021,
+        "genre": "Adventure",
+        "releases": 4286,
+        "rnk": 3
+      },
+      {
+        "year": 2022,
+        "genre": "Indie",
+        "releases": 7802,
+        "rnk": 1
+      },
+      {
+        "year": 2022,
+        "genre": "Casual",
+        "releases": 5098,
+        "rnk": 2
+      },
+      {
+        "year": 2022,
+        "genre": "Adventure",
+        "releases": 4665,
+        "rnk": 3
+      },
+      {
+        "year": 2023,
+        "genre": "Indie",
+        "releases": 8988,
+        "rnk": 1
+      },
+      {
+        "year": 2023,
+        "genre": "Casual",
+        "releases": 5997,
+        "rnk": 2
+      },
+      {
+        "year": 2023,
+        "genre": "Action",
+        "releases": 5514,
+        "rnk": 3
+      },
+      {
+        "year": 2024,
+        "genre": "Indie",
+        "releases": 12695,
+        "rnk": 1
+      },
+      {
+        "year": 2024,
+        "genre": "Casual",
+        "releases": 8344,
+        "rnk": 2
+      },
+      {
+        "year": 2024,
+        "genre": "Adventure",
+        "releases": 7241,
+        "rnk": 3
+      },
+      {
+        "year": 2025,
+        "genre": "Indie",
+        "releases": 15383,
+        "rnk": 1
+      },
+      {
+        "year": 2025,
+        "genre": "Casual",
+        "releases": 10120,
+        "rnk": 2
+      },
+      {
+        "year": 2025,
+        "genre": "Adventure",
+        "releases": 8372,
+        "rnk": 3
+      }
+    ],
+    "developer_experience": [
+      {
+        "experience": "0 debut",
+        "games": 69585,
+        "hit_rate": 0.0589
+      },
+      {
+        "experience": "1-2",
+        "games": 23154,
+        "hit_rate": 0.0904
+      },
+      {
+        "experience": "3-5",
+        "games": 8571,
+        "hit_rate": 0.1041
+      },
+      {
+        "experience": "6+",
+        "games": 13195,
+        "hit_rate": 0.0705
+      }
+    ],
+    "best_rated_by_genre": [
+      {
+        "genre": "Casual",
+        "name": "Kabuto Park",
+        "reviews_total": 1036,
+        "positive_ratio": 0.999,
+        "rating_lower_bound": 0.9946
+      },
+      {
+        "genre": "Indie",
+        "name": "Kabuto Park",
+        "reviews_total": 1036,
+        "positive_ratio": 0.999,
+        "rating_lower_bound": 0.9946
+      },
+      {
+        "genre": "RPG",
+        "name": "Kabuto Park",
+        "reviews_total": 1036,
+        "positive_ratio": 0.999,
+        "rating_lower_bound": 0.9946
+      },
+      {
+        "genre": "Simulation",
+        "name": "Kabuto Park",
+        "reviews_total": 1036,
+        "positive_ratio": 0.999,
+        "rating_lower_bound": 0.9946
+      },
+      {
+        "genre": "Strategy",
+        "name": "Kabuto Park",
+        "reviews_total": 1036,
+        "positive_ratio": 0.999,
+        "rating_lower_bound": 0.9946
+      },
+      {
+        "genre": "Action",
+        "name": "The WereCleaner",
+        "reviews_total": 10119,
+        "positive_ratio": 0.9944,
+        "rating_lower_bound": 0.9927
+      },
+      {
+        "genre": "Free To Play",
+        "name": "The WereCleaner",
+        "reviews_total": 10119,
+        "positive_ratio": 0.9944,
+        "rating_lower_bound": 0.9927
+      },
+      {
+        "genre": "Adventure",
+        "name": "Aokana - Four Rhythms Across the Blue - EXTRA2",
+        "reviews_total": 1781,
+        "positive_ratio": 0.9961,
+        "rating_lower_bound": 0.9919
+      },
+      {
+        "genre": "Sports",
+        "name": "Aokana - Four Rhythms Across the Blue - EXTRA2",
+        "reviews_total": 1781,
+        "positive_ratio": 0.9961,
+        "rating_lower_bound": 0.9919
+      },
+      {
+        "genre": "Early Access",
+        "name": "Beastieball",
+        "reviews_total": 1168,
+        "positive_ratio": 0.9957,
+        "rating_lower_bound": 0.99
+      },
+      {
+        "genre": "Animation & Modeling",
+        "name": "Wallpaper Engine",
+        "reviews_total": 894458,
+        "positive_ratio": 0.9804,
+        "rating_lower_bound": 0.9801
+      },
+      {
+        "genre": "Design & Illustration",
+        "name": "Wallpaper Engine",
+        "reviews_total": 894458,
+        "positive_ratio": 0.9804,
+        "rating_lower_bound": 0.9801
+      },
+      {
+        "genre": "Photo Editing",
+        "name": "Wallpaper Engine",
+        "reviews_total": 894458,
+        "positive_ratio": 0.9804,
+        "rating_lower_bound": 0.9801
+      },
+      {
+        "genre": "Utilities",
+        "name": "Wallpaper Engine",
+        "reviews_total": 894458,
+        "positive_ratio": 0.9804,
+        "rating_lower_bound": 0.9801
+      },
+      {
+        "genre": "Massively Multiplayer",
+        "name": "WEBFISHING",
+        "reviews_total": 65810,
+        "positive_ratio": 0.9797,
+        "rating_lower_bound": 0.9786
+      },
+      {
+        "genre": "Racing",
+        "name": "BeamNG.drive",
+        "reviews_total": 322278,
+        "positive_ratio": 0.9739,
+        "rating_lower_bound": 0.9734
+      },
+      {
+        "genre": "Audio Production",
+        "name": "ShareX",
+        "reviews_total": 7524,
+        "positive_ratio": 0.9564,
+        "rating_lower_bound": 0.9516
+      },
+      {
+        "genre": "Video Production",
+        "name": "ShareX",
+        "reviews_total": 7524,
+        "positive_ratio": 0.9564,
+        "rating_lower_bound": 0.9516
+      },
+      {
+        "genre": "Web Publishing",
+        "name": "ShareX",
+        "reviews_total": 7524,
+        "positive_ratio": 0.9564,
+        "rating_lower_bound": 0.9516
+      },
+      {
+        "genre": "Education",
+        "name": "RPG Maker VX Ace",
+        "reviews_total": 4869,
+        "positive_ratio": 0.9382,
+        "rating_lower_bound": 0.9311
+      },
+      {
+        "genre": "Game Development",
+        "name": "RPG Maker VX Ace",
+        "reviews_total": 4869,
+        "positive_ratio": 0.9382,
+        "rating_lower_bound": 0.9311
+      },
+      {
+        "genre": "Gore",
+        "name": "Viscera Cleanup Detail: Santa's Rampage",
+        "reviews_total": 5787,
+        "positive_ratio": 0.9133,
+        "rating_lower_bound": 0.9057
+      },
+      {
+        "genre": "Violent",
+        "name": "Rage Wars",
+        "reviews_total": 2081,
+        "positive_ratio": 0.9029,
+        "rating_lower_bound": 0.8895
+      },
+      {
+        "genre": "Software Training",
+        "name": "HudSight - crosshair overlay",
+        "reviews_total": 4677,
+        "positive_ratio": 0.8854,
+        "rating_lower_bound": 0.8759
+      },
+      {
+        "genre": "Nudity",
+        "name": "Welcome to the Game",
+        "reviews_total": 2455,
+        "positive_ratio": 0.8485,
+        "rating_lower_bound": 0.8337
+      },
+      {
+        "genre": "Sexual Content",
+        "name": "Welcome to the Game",
+        "reviews_total": 2455,
+        "positive_ratio": 0.8485,
+        "rating_lower_bound": 0.8337
+      },
+      {
+        "genre": "Movie",
+        "name": "Spacelords",
+        "reviews_total": 3238,
+        "positive_ratio": 0.5334,
+        "rating_lower_bound": 0.5161
+      }
+    ],
+    "arabic_support": [
+      {
+        "supports_arabic": 0,
+        "games": 57984,
+        "hit_rate": 0.0634,
+        "avg_languages": 2.8
+      },
+      {
+        "supports_arabic": 1,
+        "games": 2824,
+        "hit_rate": 0.1009,
+        "avg_languages": 46.8
+      }
+    ],
+    "integrity_checks": [
+      {
+        "check_name": "reviews_mismatch",
+        "failures": 0
+      },
+      {
+        "check_name": "ratio_out_of_range",
+        "failures": 0
+      },
+      {
+        "check_name": "orphan_bridge_rows",
+        "failures": 0
+      },
+      {
+        "check_name": "success_rule_violations",
+        "failures": 0
+      }
+    ]
+  },
+  "hypothesis_tests": [
+    {
+      "test": "Kruskal-Wallis",
+      "value": "positive_ratio",
+      "group": "price_band",
+      "h": 484.0374534441975,
+      "p_value": 2.2255053010662245e-102,
+      "epsilon_squared": 0.01578637183866197,
+      "groups": 6
+    },
+    {
+      "test": "Mann-Whitney U",
+      "comparison": "positive share: free vs paid (\u226550 reviews)",
+      "u": 46344283.5,
+      "p_value": 2.3174361436953678e-32,
+      "rank_biserial": -0.11632091739147932,
+      "median_a": 0.7910447761194029,
+      "median_b": 0.824288699947751,
+      "n_a": 3977,
+      "n_b": 26374
+    },
+    {
+      "test": "Spearman",
+      "x": "price",
+      "y": "log_reviews",
+      "rho": 0.034282062942650036,
+      "p_value": 1.364224139357567e-26,
+      "n": 96868
+    },
+    {
+      "test": "Spearman",
+      "x": "price",
+      "y": "positive_ratio",
+      "rho": 0.1466864350302124,
+      "p_value": 1.3971704618467459e-145,
+      "n": 30351
+    },
+    {
+      "test": "Spearman",
+      "x": "n_languages",
+      "y": "reviews_total",
+      "rho": 0.279929068322481,
+      "p_value": 0.0,
+      "n": 122940
+    },
+    {
+      "test": "Spearman",
+      "x": "median_playtime_forever",
+      "y": "positive_ratio",
+      "rho": 0.02282540718995341,
+      "p_value": 6.982204116627912e-05,
+      "n": 30351
+    },
+    {
+      "test": "Chi-square",
+      "variables": "price_band x successful",
+      "chi2": 1221.916885882397,
+      "dof": 5,
+      "p_value": 5.254927029695094e-262,
+      "cramers_v": 0.12800505307533544
+    }
+  ],
+  "genre_hit_rates": [
+    {
+      "genre": "Indie",
+      "games": 51773,
+      "hits": 4070,
+      "hit_rate": 0.0786124041488807,
+      "ci_low": 0.07632523637143081,
+      "ci_high": 0.08096210191225471
+    },
+    {
+      "genre": "Casual",
+      "games": 31293,
+      "hits": 1758,
+      "hit_rate": 0.056178698111398716,
+      "ci_low": 0.053681441145438547,
+      "ci_high": 0.058784910730784
+    },
+    {
+      "genre": "Action",
+      "games": 30285,
+      "hits": 2619,
+      "hit_rate": 0.08647845468053492,
+      "ci_low": 0.08336507169738684,
+      "ci_high": 0.08969673334701604
+    },
+    {
+      "genre": "Adventure",
+      "games": 28993,
+      "hits": 2753,
+      "hit_rate": 0.09495395440278688,
+      "ci_low": 0.091632975864475,
+      "ci_high": 0.09838225669105957
+    },
+    {
+      "genre": "Simulation",
+      "games": 14576,
+      "hits": 1512,
+      "hit_rate": 0.10373216245883644,
+      "ci_low": 0.09888604154149197,
+      "ci_high": 0.10878710629298108
+    },
+    {
+      "genre": "Strategy",
+      "games": 13825,
+      "hits": 1295,
+      "hit_rate": 0.09367088607594937,
+      "ci_low": 0.08892611823744977,
+      "ci_high": 0.09864140730279504
+    },
+    {
+      "genre": "RPG",
+      "games": 12845,
+      "hits": 1442,
+      "hit_rate": 0.1122615803814714,
+      "ci_low": 0.10691766588189736,
+      "ci_high": 0.11783735016561933
+    },
+    {
+      "genre": "Early Access",
+      "games": 6628,
+      "hits": 304,
+      "hit_rate": 0.045866022933011466,
+      "ci_low": 0.04108733849152678,
+      "ci_high": 0.051170836070422956
+    },
+    {
+      "genre": "Free To Play",
+      "games": 6313,
+      "hits": 600,
+      "hit_rate": 0.09504197687311897,
+      "ci_low": 0.08805173448610236,
+      "ci_high": 0.10252477134238004
+    },
+    {
+      "genre": "Sports",
+      "games": 3324,
+      "hits": 245,
+      "hit_rate": 0.07370637785800241,
+      "ci_low": 0.06530713126413719,
+      "ci_high": 0.08308983570688692
+    },
+    {
+      "genre": "Racing",
+      "games": 2636,
+      "hits": 218,
+      "hit_rate": 0.082701062215478,
+      "ci_low": 0.07278381201917597,
+      "ci_high": 0.0938328516473107
+    },
+    {
+      "genre": "Massively Multiplayer",
+      "games": 1674,
+      "hits": 159,
+      "hit_rate": 0.09498207885304659,
+      "ci_low": 0.08184968935862558,
+      "ci_high": 0.10996913310947865
+    },
+    {
+      "genre": "Violent",
+      "games": 413,
+      "hits": 6,
+      "hit_rate": 0.014527845036319613,
+      "ci_low": 0.0066747108298836864,
+      "ci_high": 0.03132917361926918
+    },
+    {
+      "genre": "Gore",
+      "games": 256,
+      "hits": 3,
+      "hit_rate": 0.01171875,
+      "ci_low": 0.003993214821806392,
+      "ci_high": 0.03388216771894151
+    },
+    {
+      "genre": "Utilities",
+      "games": 208,
+      "hits": 13,
+      "hit_rate": 0.0625,
+      "ci_low": 0.036885264808783895,
+      "ci_high": 0.10398225129758992
+    }
+  ],
+  "segmentation": {
+    "games": 19246,
+    "silhouette_by_k": {
+      "3": 0.21832311771030136,
+      "4": 0.21678266077311742,
+      "5": 0.21934371455131443,
+      "6": 0.21176387401109947,
+      "7": 0.21561513635375976,
+      "8": 0.20559880207221007
+    },
+    "chosen_k": 5,
+    "silhouette_with_genre_pca": 0.11207242412852665,
+    "projection_explained_variance": [
+      0.3586,
+      0.1974
+    ],
+    "summary": [
+      {
+        "segment": 0,
+        "games": 5331,
+        "median_reviews": 456.0,
+        "median_positive": 0.8608695652173913,
+        "median_price": 4.19,
+        "free_share": 0.07784655786906772,
+        "median_playtime_h": 3.783333333333333,
+        "success_rate": 0.42468580003751644,
+        "top_genre": "Action",
+        "name": "Well-rated mid-market"
+      },
+      {
+        "segment": 1,
+        "games": 2982,
+        "median_reviews": 9737.5,
+        "median_positive": 0.8878489679625643,
+        "median_price": 5.99,
+        "free_share": 0.08283031522468143,
+        "median_playtime_h": 5.166666666666667,
+        "success_rate": 0.8762575452716298,
+        "top_genre": "Action",
+        "name": "Breakout hits"
+      },
+      {
+        "segment": 2,
+        "games": 3367,
+        "median_reviews": 168.0,
+        "median_positive": 0.8448275862068966,
+        "median_price": 1.01,
+        "free_share": 0.32907632907632905,
+        "median_playtime_h": 0.0,
+        "success_rate": 0.09741609741609741,
+        "top_genre": "Action",
+        "name": "Short sessions"
+      },
+      {
+        "segment": 3,
+        "games": 2972,
+        "median_reviews": 261.5,
+        "median_positive": 0.5560749622673151,
+        "median_price": 0.99,
+        "free_share": 0.22106325706594884,
+        "median_playtime_h": 2.683333333333333,
+        "success_rate": 0.0006729475100942127,
+        "top_genre": "Action",
+        "name": "Poorly received"
+      },
+      {
+        "segment": 4,
+        "games": 4594,
+        "median_reviews": 547.0,
+        "median_positive": 0.8062539283469516,
+        "median_price": 2.99,
+        "free_share": 0.08097518502394427,
+        "median_playtime_h": 3.2,
+        "success_rate": 0.36874183717892905,
+        "top_genre": "Action",
+        "name": "Mid-market"
+      }
+    ]
+  },
+  "model": {
+    "split": {
+      "train": "2014-2021",
+      "validation": "2022",
+      "test": "2023",
+      "train_rows": 47891,
+      "validation_rows": 12190,
+      "test_rows": 14493,
+      "n_features": 66
+    },
+    "results": {
+      "Baseline (prior)": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.04698820120057959,
+        "prevalence": 0.04698820120057959,
+        "threshold": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": {
+          "tn": 13812,
+          "fp": 0,
+          "fn": 681,
+          "tp": 0
+        },
+        "precision_at_100": 0.04,
+        "recall_at_100": 0.005873715124816446,
+        "precision_at_500": 0.05,
+        "recall_at_500": 0.03671071953010279,
+        "validation_pr_auc": NaN,
+        "best_params": {}
+      },
+      "Logistic Regression": {
+        "roc_auc": 0.8783194336534278,
+        "pr_auc": 0.32547788509824765,
+        "prevalence": 0.04698820120057959,
+        "threshold": 0.1953766180873341,
+        "precision": 0.3143841515934539,
+        "recall": 0.5359765051395007,
+        "f1": 0.3963083604777416,
+        "confusion_matrix": {
+          "tn": 13016,
+          "fp": 796,
+          "fn": 316,
+          "tp": 365
+        },
+        "precision_at_100": 0.49,
+        "recall_at_100": 0.07195301027900147,
+        "precision_at_500": 0.418,
+        "recall_at_500": 0.3069016152716593,
+        "validation_pr_auc": 0.3416214492032571,
+        "best_params": {
+          "clf__C": 2.9154431891537547
+        }
+      },
+      "Logistic Regression + PCA": {
+        "roc_auc": 0.8607793006400615,
+        "pr_auc": 0.30005051131566524,
+        "prevalence": 0.04698820120057959,
+        "threshold": 0.2260485592986205,
+        "precision": 0.33524684270952926,
+        "recall": 0.4287812041116006,
+        "f1": 0.37628865979381443,
+        "confusion_matrix": {
+          "tn": 13233,
+          "fp": 579,
+          "fn": 389,
+          "tp": 292
+        },
+        "precision_at_100": 0.48,
+        "recall_at_100": 0.07048458149779736,
+        "precision_at_500": 0.394,
+        "recall_at_500": 0.28928046989721,
+        "validation_pr_auc": 0.32281200912078556,
+        "best_params": {
+          "clf__C": 0.03148911647956861,
+          "pca__n_components": 36
+        }
+      },
+      "Random Forest": {
+        "roc_auc": 0.8970875099351773,
+        "pr_auc": 0.41319747336370044,
+        "prevalence": 0.04698820120057959,
+        "threshold": 0.7348839402800622,
+        "precision": 0.415211970074813,
+        "recall": 0.4889867841409692,
+        "f1": 0.44908968307484826,
+        "confusion_matrix": {
+          "tn": 13343,
+          "fp": 469,
+          "fn": 348,
+          "tp": 333
+        },
+        "precision_at_100": 0.67,
+        "recall_at_100": 0.09838472834067548,
+        "precision_at_500": 0.496,
+        "recall_at_500": 0.3641703377386197,
+        "validation_pr_auc": 0.44170011898019645,
+        "best_params": {
+          "clf__max_depth": 10,
+          "clf__max_features": 0.34044600469728353,
+          "clf__min_samples_leaf": 28,
+          "clf__n_estimators": 330
+        }
+      },
+      "XGBoost": {
+        "roc_auc": 0.908970598679222,
+        "pr_auc": 0.4393591972469932,
+        "prevalence": 0.04698820120057959,
+        "threshold": 0.7312607765197754,
+        "precision": 0.4077976817702845,
+        "recall": 0.5682819383259912,
+        "f1": 0.47484662576687114,
+        "confusion_matrix": {
+          "tn": 13250,
+          "fp": 562,
+          "fn": 294,
+          "tp": 387
+        },
+        "precision_at_100": 0.7,
+        "recall_at_100": 0.1027900146842878,
+        "precision_at_500": 0.52,
+        "recall_at_500": 0.38179148311306904,
+        "validation_pr_auc": 0.44738094622322594,
+        "best_params": {
+          "clf__colsample_bytree": 0.5175897174514872,
+          "clf__learning_rate": 0.022195109122206198,
+          "clf__max_depth": 7,
+          "clf__min_child_weight": 16,
+          "clf__n_estimators": 436,
+          "clf__reg_lambda": 0.42109711053281523,
+          "clf__subsample": 0.9314950036607718
+        }
+      }
+    },
+    "selected": "XGBoost",
+    "strict_xgboost": {
+      "roc_auc": 0.8880563327213817,
+      "pr_auc": 0.37239042787842547,
+      "prevalence": 0.04698820120057959,
+      "threshold": 0.7602168321609497,
+      "precision": 0.40921052631578947,
+      "recall": 0.4566813509544787,
+      "f1": 0.4316446911866759,
+      "confusion_matrix": {
+        "tn": 13363,
+        "fp": 449,
+        "fn": 370,
+        "tp": 311
+      },
+      "precision_at_100": 0.61,
+      "recall_at_100": 0.08957415565345081,
+      "precision_at_500": 0.482,
+      "recall_at_500": 0.35389133627019087,
+      "features": [
+        "price",
+        "required_age",
+        "dev_prior_releases",
+        "release_month",
+        "log_price",
+        "log_dev_prior_releases",
+        "n_genres",
+        "n_categories",
+        "is_free",
+        "windows",
+        "mac",
+        "linux",
+        "self_published",
+        "genre_Indie",
+        "genre_Casual",
+        "genre_Action",
+        "genre_Adventure",
+        "genre_Simulation",
+        "genre_Strategy",
+        "genre_RPG",
+        "genre_Early Access",
+        "genre_Free To Play",
+        "genre_Sports",
+        "genre_Racing",
+        "genre_Massively Multiplayer",
+        "genre_Violent",
+        "genre_Gore",
+        "genre_Utilities",
+        "genre_Design & Illustration",
+        "genre_Nudity",
+        "genre_Sexual Content",
+        "genre_Animation & Modeling",
+        "genre_Education",
+        "cat_Single-player",
+        "cat_Family Sharing",
+        "cat_Steam Achievements",
+        "cat_Steam Cloud",
+        "cat_Full controller support",
+        "cat_Multi-player",
+        "cat_Steam Trading Cards",
+        "cat_Partial Controller Support",
+        "cat_PvP",
+        "cat_Steam Leaderboards",
+        "cat_Co-op",
+        "cat_Remote Play Together",
+        "cat_Online PvP",
+        "cat_Tracked Controller Support",
+        "cat_VR Only",
+        "cat_Shared/Split Screen",
+        "cat_Shared/Split Screen PvP",
+        "cat_Stats",
+        "cat_Online Co-op",
+        "cat_Shared/Split Screen Co-op",
+        "cat_Remote Play on TV",
+        "cat_Cross-Platform Multiplayer",
+        "cat_Includes level editor",
+        "cat_Steam Workshop",
+        "cat_In-App Purchases"
+      ]
+    },
+    "test_score_quantiles": [
+      0.002578,
+      0.003372,
+      0.003424,
+      0.003424,
+      0.003486,
+      0.003691,
+      0.003836,
+      0.003887,
+      0.00474,
+      0.009722,
+      0.015644,
+      0.019139,
+      0.02212,
+      0.025465,
+      0.028517,
+      0.031278,
+      0.03376,
+      0.036458,
+      0.038852,
+      0.041549,
+      0.044047,
+      0.04632,
+      0.048656,
+      0.051283,
+      0.053756,
+      0.056662,
+      0.05946,
+      0.062129,
+      0.064859,
+      0.067319,
+      0.070255,
+      0.07299,
+      0.0757,
+      0.078497,
+      0.081176,
+      0.084331,
+      0.087535,
+      0.09079,
+      0.094456,
+      0.097527,
+      0.101127,
+      0.104168,
+      0.107657,
+      0.110743,
+      0.114042,
+      0.118,
+      0.12153,
+      0.126073,
+      0.130627,
+      0.134807,
+      0.138972,
+      0.143285,
+      0.14789,
+      0.152789,
+      0.157915,
+      0.162946,
+      0.16838,
+      0.173753,
+      0.179207,
+      0.185143,
+      0.191296,
+      0.197859,
+      0.205066,
+      0.21224,
+      0.219443,
+      0.22719,
+      0.235362,
+      0.242963,
+      0.252281,
+      0.261918,
+      0.271059,
+      0.281526,
+      0.291525,
+      0.301662,
+      0.312622,
+      0.324911,
+      0.337735,
+      0.349812,
+      0.363394,
+      0.37873,
+      0.395101,
+      0.412759,
+      0.429769,
+      0.447843,
+      0.469466,
+      0.492569,
+      0.51388,
+      0.541222,
+      0.563869,
+      0.587728,
+      0.616234,
+      0.644801,
+      0.681642,
+      0.715268,
+      0.753422,
+      0.787832,
+      0.827348,
+      0.869069,
+      0.906095,
+      0.94095,
+      0.990949
+    ],
+    "permutation_importance": [
+      {
+        "feature": "n_languages",
+        "importance": 0.07930561658608272,
+        "std": 0.009711547351489252
+      },
+      {
+        "feature": "achievements",
+        "importance": 0.04609762317384704,
+        "std": 0.0038947487676026533
+      },
+      {
+        "feature": "n_categories",
+        "importance": 0.02809691627390387,
+        "std": 0.006518454241196634
+      },
+      {
+        "feature": "cat_Steam Trading Cards",
+        "importance": 0.027854738835466065,
+        "std": 0.004888855504753481
+      },
+      {
+        "feature": "price",
+        "importance": 0.02614811158096412,
+        "std": 0.0017612134408718607
+      },
+      {
+        "feature": "cat_Steam Cloud",
+        "importance": 0.02022707515680041,
+        "std": 0.005338663095551129
+      },
+      {
+        "feature": "n_screenshots",
+        "importance": 0.010371847577548842,
+        "std": 0.0027665536720421187
+      },
+      {
+        "feature": "cat_Steam Workshop",
+        "importance": 0.00967437396760592,
+        "std": 0.002245559746538449
+      },
+      {
+        "feature": "genre_Casual",
+        "importance": 0.009097884503497022,
+        "std": 0.0034635884909380433
+      },
+      {
+        "feature": "log_price",
+        "importance": 0.008681057452681006,
+        "std": 0.0007074662456482406
+      },
+      {
+        "feature": "self_published",
+        "importance": 0.008130852963211565,
+        "std": 0.0018145243496837772
+      },
+      {
+        "feature": "genre_Simulation",
+        "importance": 0.005643783925548951,
+        "std": 0.0009071351339571366
+      },
+      {
+        "feature": "genre_Early Access",
+        "importance": 0.004289076935810809,
+        "std": 0.0017557529509277165
+      },
+      {
+        "feature": "genre_Indie",
+        "importance": 0.00404276591121705,
+        "std": 0.0013001959428009715
+      },
+      {
+        "feature": "genre_Strategy",
+        "importance": 0.00401199643270016,
+        "std": 0.0007971436272280609
+      }
+    ]
+  },
+  "runtime_seconds": 137.1
+}
