@@ -57,7 +57,7 @@ def load_raw(path: Path = PATHS.raw) -> pd.DataFrame:
 def _as_list(value) -> list[str]:
     if value is None or (isinstance(value, float) and np.isnan(value)):
         return []
-    if isinstance(value, (list, tuple, np.ndarray)):
+    if isinstance(value, list | tuple | np.ndarray):
         items = [str(v).strip() for v in value if str(v).strip()]
     else:
         # Language fields arrive as numpy-repr strings: "['English' 'French']".

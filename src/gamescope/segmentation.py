@@ -35,7 +35,8 @@ def _profile(df: pd.DataFrame) -> pd.DataFrame:
     }, index=df.index)
 
 
-def fit_segments(df: pd.DataFrame, genres: list[str], k_range=range(3, 9), sample: int = 8000) -> SegmentModel:
+def fit_segments(df: pd.DataFrame, genres: list[str], k_range: tuple[int, ...] = (3, 4, 5, 6, 7, 8),
+                 sample: int = 8000) -> SegmentModel:
     """K-Means on five behavioural traits; k chosen by silhouette on a fixed sample.
 
     Adding 5 PCA components of the genre mix was evaluated and halved the
