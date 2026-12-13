@@ -8,7 +8,15 @@ attention, and market segments. It also builds a model that ranks game concepts 
 a hit, using only information available before launch. The model is evaluated on games released in a later
 year than it was trained on.
 
-![Market overview](assets/screenshots/market_en.png)
+<!-- media:start -->
+**Documentation:** English · [العربية](README.ar.md)
+
+![Demo of the app](assets/demo/gamescope-demo.gif)
+
+Full 1080p walkthrough (MP4): [assets/demo/gamescope-demo.mp4](assets/demo/gamescope-demo.mp4)
+
+**Live app:** not deployed yet. The Streamlit Community Cloud setup is in this repo (see Deployment).
+<!-- media:end -->
 
 ## Business problem
 
@@ -142,10 +150,34 @@ A dark-theme Streamlit app with six views, in Arabic (RTL) and English:
 
 Year and genre filters in the sidebar apply across views.
 
-| | |
-|---|---|
-| ![Segments](assets/screenshots/segments_en.png) | ![Estimator](assets/screenshots/estimator_en.png) |
-| ![Arabic](assets/screenshots/market_ar.png) | ![Mobile](assets/screenshots/mobile_ar.png) |
+<!-- gallery:start -->
+## Screenshots
+
+Real captures of the running app at 1920 px width, taken with Playwright.
+
+### English interface
+
+<table>
+<tr><td width="50%"><img src="assets/screenshots/en/01_market.png" alt="Market overview: releases, prices, review outcomes"><br><sub>Market overview: releases, prices, review outcomes</sub></td><td width="50%"><img src="assets/screenshots/en/01_market_filtered.png" alt="Market view filtered by genre"><br><sub>Market view filtered by genre</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/en/02_genres_pricing.png" alt="Genres and pricing"><br><sub>Genres and pricing</sub></td><td width="50%"><img src="assets/screenshots/en/03_segments.png" alt="K-Means market segments"><br><sub>K-Means market segments</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/en/04_success_estimator.png" alt="Pre-launch success estimator"><br><sub>Pre-launch success estimator</sub></td><td width="50%"><img src="assets/screenshots/en/04_success_estimator_result.png" alt="Estimator result for a game concept"><br><sub>Estimator result for a game concept</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/en/05_explorer.png" alt="Game explorer"><br><sub>Game explorer</sub></td><td width="50%"><img src="assets/screenshots/en/05_explorer_search.png" alt="Explorer search"><br><sub>Explorer search</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/en/06_method.png" alt="Method and model card"><br><sub>Method and model card</sub></td><td></td></tr>
+</table>
+
+### Arabic interface (RTL)
+
+<table>
+<tr><td width="50%"><img src="assets/screenshots/ar/01_market.png" alt="Market overview: releases, prices, review outcomes"><br><sub>Market overview: releases, prices, review outcomes</sub></td><td width="50%"><img src="assets/screenshots/ar/01_market_filtered.png" alt="Market view filtered by genre"><br><sub>Market view filtered by genre</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/ar/02_genres_pricing.png" alt="Genres and pricing"><br><sub>Genres and pricing</sub></td><td width="50%"><img src="assets/screenshots/ar/03_segments.png" alt="K-Means market segments"><br><sub>K-Means market segments</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/ar/04_success_estimator.png" alt="Pre-launch success estimator"><br><sub>Pre-launch success estimator</sub></td><td width="50%"><img src="assets/screenshots/ar/04_success_estimator_result.png" alt="Estimator result for a game concept"><br><sub>Estimator result for a game concept</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/ar/05_explorer.png" alt="Game explorer"><br><sub>Game explorer</sub></td><td width="50%"><img src="assets/screenshots/ar/05_explorer_search.png" alt="Explorer search"><br><sub>Explorer search</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/ar/06_method.png" alt="Method and model card"><br><sub>Method and model card</sub></td><td></td></tr>
+</table>
+
+<p><img src="assets/screenshots/ar/mobile_home.png" width="260" alt="Mobile"><br><sub>Mobile view (Arabic)</sub></p>
+
+<!-- gallery:end -->
 
 ## Installation and usage
 
@@ -202,3 +234,4 @@ Code: MIT. Data: Fronkon Games Steam Games Dataset (MIT); game metadata belongs 
 
 **Ahmed Mesfer Aljabri**: Data Analyst · Business Intelligence · Artificial Intelligence
 [GitHub](https://github.com/AAhmed339) · [Portfolio](https://aahmed339.github.io)
+

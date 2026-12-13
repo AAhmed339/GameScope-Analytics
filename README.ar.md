@@ -9,6 +9,16 @@
 
 **تعريف النجاح:** 500 مراجعة على الأقل، وتقييم إيجابي لا يقل عن 75%.
 
+<!-- media:start -->
+**التوثيق:** [English](README.md) · العربية
+
+![عرض توضيحي للتطبيق](assets/demo/gamescope-demo.gif)
+
+فيديو العرض الكامل بدقة 1080p (‏MP4): [assets/demo/gamescope-demo.mp4](assets/demo/gamescope-demo.mp4)
+
+**التطبيق المباشر:** لم يُنشر بعد. ملفات النشر على Streamlit Community Cloud جاهزة (انظر قسم النشر).
+<!-- media:end -->
+
 ## أهم النتائج
 
 - **سوق مزدحم:** ارتفعت الإصدارات من 10,969 لعبة في 2021 إلى 24,861 في 2025.
@@ -38,6 +48,35 @@
 
 استبعدنا مكونات PCA للفئات من التجميع، لأنها خفضت معامل Silhouette إلى 0.11.
 
+<!-- gallery:start -->
+## صور التطبيق
+
+صور حقيقية من التطبيق بعرض 1920 بكسل، مأخوذة بأداة Playwright.
+
+### الواجهة العربية
+
+<table>
+<tr><td width="50%"><img src="assets/screenshots/ar/01_market.png" alt="نظرة على السوق: الإصدارات والأسعار والتقييمات"><br><sub>نظرة على السوق: الإصدارات والأسعار والتقييمات</sub></td><td width="50%"><img src="assets/screenshots/ar/01_market_filtered.png" alt="السوق بعد التصفية حسب النوع"><br><sub>السوق بعد التصفية حسب النوع</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/ar/02_genres_pricing.png" alt="الأنواع والتسعير"><br><sub>الأنواع والتسعير</sub></td><td width="50%"><img src="assets/screenshots/ar/03_segments.png" alt="شرائح السوق (K-Means)"><br><sub>شرائح السوق (K-Means)</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/ar/04_success_estimator.png" alt="مقدّر النجاح قبل الإطلاق"><br><sub>مقدّر النجاح قبل الإطلاق</sub></td><td width="50%"><img src="assets/screenshots/ar/04_success_estimator_result.png" alt="نتيجة المقدّر لفكرة لعبة"><br><sub>نتيجة المقدّر لفكرة لعبة</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/ar/05_explorer.png" alt="مستكشف الألعاب"><br><sub>مستكشف الألعاب</sub></td><td width="50%"><img src="assets/screenshots/ar/05_explorer_search.png" alt="البحث في المستكشف"><br><sub>البحث في المستكشف</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/ar/06_method.png" alt="المنهجية وبطاقة النموذج"><br><sub>المنهجية وبطاقة النموذج</sub></td><td></td></tr>
+</table>
+
+### الواجهة الإنجليزية
+
+<table>
+<tr><td width="50%"><img src="assets/screenshots/en/01_market.png" alt="نظرة على السوق: الإصدارات والأسعار والتقييمات"><br><sub>نظرة على السوق: الإصدارات والأسعار والتقييمات</sub></td><td width="50%"><img src="assets/screenshots/en/01_market_filtered.png" alt="السوق بعد التصفية حسب النوع"><br><sub>السوق بعد التصفية حسب النوع</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/en/02_genres_pricing.png" alt="الأنواع والتسعير"><br><sub>الأنواع والتسعير</sub></td><td width="50%"><img src="assets/screenshots/en/03_segments.png" alt="شرائح السوق (K-Means)"><br><sub>شرائح السوق (K-Means)</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/en/04_success_estimator.png" alt="مقدّر النجاح قبل الإطلاق"><br><sub>مقدّر النجاح قبل الإطلاق</sub></td><td width="50%"><img src="assets/screenshots/en/04_success_estimator_result.png" alt="نتيجة المقدّر لفكرة لعبة"><br><sub>نتيجة المقدّر لفكرة لعبة</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/en/05_explorer.png" alt="مستكشف الألعاب"><br><sub>مستكشف الألعاب</sub></td><td width="50%"><img src="assets/screenshots/en/05_explorer_search.png" alt="البحث في المستكشف"><br><sub>البحث في المستكشف</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/en/06_method.png" alt="المنهجية وبطاقة النموذج"><br><sub>المنهجية وبطاقة النموذج</sub></td><td></td></tr>
+</table>
+
+<p><img src="assets/screenshots/ar/mobile_home.png" width="260" alt="الجوال"><br><sub>العرض على الجوال</sub></p>
+
+<!-- gallery:end -->
+
 ## التشغيل
 
 ```bash
@@ -49,6 +88,12 @@ pytest
 
 الشرح الكامل وأسئلة المقابلات في [docs/GUIDE_AR.md](docs/GUIDE_AR.md).
 
+## النشر
+
+يعمل التطبيق على Streamlit Community Cloud مجانًا:
+- الملف الرئيسي `app/streamlit_app.py`، وإصدار Python ‏3.12.
+- البيانات المعالجة (`data/processed/games.csv.gz`) والنماذج موجودة في المستودع، فيعمل التطبيق دون تنزيل البيانات الخام.
+
 ## القيود
 
 - **الأسعار:** الأسعار الحالية لا أسعار الإطلاق، ولا يوجد سجل للخصومات.
@@ -58,9 +103,9 @@ pytest
 
 **أحمد مسفر الجابري**: محلل بيانات · ذكاء أعمال · ذكاء اصطناعي
 
-
 ## Power BI
 
 المجلد `dashboards/powerbi/` **حزمة بناء وليس ملف PBIX**، ويضم مقاييس DAX وكود Power Query ومخطط الصفحات. صدّر الجداول بالأمر `python scripts/export_powerbi.py`.
 
 </div>
+
