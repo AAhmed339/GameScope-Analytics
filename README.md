@@ -1,7 +1,7 @@
 # GameScope: Steam Market Analytics
 
 [![CI](https://github.com/AAhmed339/GameScope-Analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/AAhmed339/GameScope-Analytics/actions/workflows/ci.yml)
-· [العربية](README.ar.md) · Live demo: see [Deployment](#deployment)
+· [العربية](README.ar.md) · [Live demo](https://gamescope-analytics.streamlit.app)
 
 An analysis of 122,940 Steam games covering market growth, pricing, genres, the concentration of player
 attention, and market segments. It also builds a model that ranks game concepts by their chance of becoming
@@ -15,7 +15,7 @@ year than it was trained on.
 
 Full 1080p walkthrough (MP4): [assets/demo/gamescope-demo.mp4](assets/demo/gamescope-demo.mp4)
 
-**Live app:** not deployed yet. The Streamlit Community Cloud setup is in this repo (see Deployment).
+**Live app:** [gamescope-analytics.streamlit.app](https://gamescope-analytics.streamlit.app) (Streamlit Community Cloud, no sign-in needed). The free tier sleeps after a period without visits; the first load then takes up to a minute.
 <!-- media:end -->
 
 ## Business problem

@@ -16,7 +16,7 @@
 
 فيديو العرض الكامل بدقة 1080p (‏MP4): [assets/demo/gamescope-demo.mp4](assets/demo/gamescope-demo.mp4)
 
-**التطبيق المباشر:** لم يُنشر بعد. ملفات النشر على Streamlit Community Cloud جاهزة (انظر قسم النشر).
+**التطبيق المباشر:** [gamescope-analytics.streamlit.app](https://gamescope-analytics.streamlit.app) (على Streamlit Community Cloud، ولا يتطلب تسجيل دخول). تدخل الخطة المجانية في وضع السكون بعد فترة دون زيارات، فقد يستغرق التحميل الأول نحو دقيقة.
 <!-- media:end -->
 
 ## أهم النتائج
