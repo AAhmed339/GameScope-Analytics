@@ -24,7 +24,7 @@ dependencies = [
     'matplotlib==3.10.9; python_version >= "3.13"',
 ]
 license = { text = "MIT" }
-authors = [{ name = "Ahmed Mesfer Aljabri" }]
+authors = [{ name = "Ahmed Aljabri" }]
 
 [tool.setuptools.packages.find]
 where = ["src"]

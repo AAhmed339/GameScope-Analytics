@@ -46,6 +46,8 @@ def test_app_pages(lang):
     at.run()
     assert not at.exception
     at.sidebar.radio[0].set_value(lang).run()
+    at.sidebar.multiselect[1].set_value(["$10-20", "$20-40"]).run()  # price-band filter
+    assert not at.exception
     for page in ["market", "genres", "segments", "explore", "method", "predict"]:
         at.radio(key="nav").set_value(page).run()
         assert not at.exception, page
