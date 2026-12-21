@@ -20,8 +20,10 @@ from i18n import T  # noqa: E402
 
 from gamescope.config import PATHS, SUCCESS_MIN_POSITIVE, SUCCESS_MIN_REVIEWS  # noqa: E402
 from gamescope.predict import GameConcept, InvalidGameError, load, predict, price_curve  # noqa: E402
+from gamescope.stats import wilson_ci  # noqa: E402
 
 TEAL, AMBER, INK, PANEL, MUTED, CORAL = "#2BB3B1", "#D9A441", "#12141C", "#1B1E29", "#8C93A3", "#E0685A"
+PRICE_BANDS = ["Free", "<$5", "$5-10", "$10-20", "$20-40", "$40+"]
 SEG_COLOURS = ["#2BB3B1", "#D9A441", "#7C8CF8", "#E0685A", "#8BC34A", "#C57BDB", "#5FB0E5", "#B0B7C3"]
 
 st.set_page_config(page_title="GameScope · Steam analytics", page_icon="▲", layout="wide")
@@ -85,7 +87,7 @@ def kpi_row(items: list[tuple[str, str, bool]]) -> None:
 def fig_style(fig: go.Figure, h: int = 360) -> go.Figure:
     fig.update_layout(height=h, margin=dict(l=56, r=56, t=48, b=36), paper_bgcolor="rgba(0,0,0,0)",
                       plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#D5D8E0", size=12),
-                      title_font=dict(size=14), legend=dict(orientation="h", y=-0.18))
+                      title_font=dict(size=14), legend=dict(orientation="h", y=-0.18), uniformtext=dict(minsize=9, mode="show"))
     fig.update_xaxes(gridcolor="#262A38", zerolinecolor="#262A38")
     fig.update_yaxes(gridcolor="#262A38", zerolinecolor="#262A38", automargin=True)
     return fig
@@ -100,7 +102,10 @@ def filters(t: dict, df: pd.DataFrame) -> pd.DataFrame:
     years = st.sidebar.slider(t["years"], max(lo, 2006), hi, (2014, 2025))
     all_genres = sorted({g for gs in df["genres"] for g in gs})
     chosen = st.sidebar.multiselect(t["genre_filter"], all_genres, placeholder=t["any"])
+    bands = st.sidebar.multiselect(t["price_filter"], PRICE_BANDS, placeholder=t["any"])
     out = df[df["release_year"].between(*years)]
+    if bands:
+        out = out[out["price_band"].isin(bands)]
     if chosen:
         out = out[out["genres"].map(lambda g: any(c in g for c in chosen))]
     return out
@@ -152,14 +157,22 @@ def genres_pricing(t: dict, df: pd.DataFrame, m: dict) -> None:
     c1, c2 = st.columns([1.1, 1])
     show(fig, 460, c1)
     if not df.empty:
-        bands = ["Free", "<$5", "$5-10", "$10-20", "$20-40", "$40+"]
-        g = df.groupby("price_band").agg(games=("app_id", "size"), hit=("successful", "mean")).reindex(bands)
+        bands = PRICE_BANDS
+        g = (df.groupby("price_band").agg(games=("app_id", "size"), hits=("successful", "sum"))
+             .reindex(bands).dropna())
+        g["hit"] = g["hits"] / g["games"]
+        ci = np.array([wilson_ci(int(h), int(n)) for h, n in zip(g["hits"], g["games"])]).reshape(-1, 2)
         fig = go.Figure()
-        fig.add_bar(x=g.index, y=g["hit"], marker_color=AMBER, customdata=g["games"],
-                    hovertemplate="%{x}: %{y:.1%} (n=%{customdata:,})", name=t["k_hit"])
+        fig.add_bar(x=g.index, y=g["hit"], marker_color=AMBER, customdata=g["games"], name=t["k_hit"],
+                    text=[f"n={int(n):,}" for n in g["games"]], textposition="inside", insidetextanchor="start",
+                    textfont=dict(color=INK, size=11), textangle=0,
+                    error_y=dict(type="data", symmetric=False, array=ci[:, 1] - g["hit"],
+                                 arrayminus=g["hit"] - ci[:, 0], color=MUTED),
+                    hovertemplate="%{x}: %{y:.1%} (n=%{customdata:,})")
         fig.update_layout(title=t["price_bands"])
         fig.update_yaxes(tickformat=".0%")
-        show(fig, 220, c2)
+        show(fig, 260, c2)
+        c2.markdown(f"<p class='gs-note'>{t['price_ci_note']}</p>", unsafe_allow_html=True)
         rated = df[df["reviews_total"] >= 50]
         fig = px.box(rated, x="price_band", y="positive_ratio", category_orders={"price_band": bands},
                      points=False, title=t["price_rating"])

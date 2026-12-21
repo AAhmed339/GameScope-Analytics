@@ -1,0 +1,23 @@
+name: Live app check
+# Confirms the Streamlit Community Cloud deployment answers. A sleeping app still returns its wake-up page,
+# so this checks availability of the URL, not that the app is awake.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/live-check.yml"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request the live app
+        run: |
+          url="https://gamescope-analytics.streamlit.app"
+          code=$(curl -sS -L -o /dev/null -w "%{http_code}" --max-time 60 "$url")
+          echo "$url answered HTTP $code"
+          test "$code" = "200"

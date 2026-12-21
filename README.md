@@ -30,6 +30,35 @@ A small publisher or investor screens hundreds of pitches a year and can back on
 roughly 15k–30k copies under the common reviews-to-sales heuristic, and 75% is the floor of Steam's
 "Mostly Positive" band. The rule lives in `config.py` and is enforced by a SQL integrity check.
 
+## Objectives
+
+- Measure market growth, crowding and how unevenly player attention is spread.
+- Quantify how price, genre, localisation and studio experience relate to outcomes, with uncertainty.
+- Group established games into behavioural segments that a publisher can act on.
+- Rank unreleased concepts by their chance of becoming a hit, using launch-time information only, and state
+  how far that ranking can be trusted.
+
+## Main features
+
+- Bilingual Streamlit app (Arabic RTL and English) with six views and filters for release year, genre and price band.
+- Pricing analysis: hit rate by price band with 95% Wilson intervals, rating distribution by band, statistical tests.
+- K-Means segmentation with data-generated segment names and a PCA projection.
+- Success estimator: concept form, score, percentile among 2023 releases and a price what-if curve.
+- SQLite star schema with 10 analytical SQL queries and integrity checks.
+- Power BI build kit (DAX measures, Power Query M, page plan) and CSV export.
+
+## Technologies
+
+Python 3.12 · pandas · NumPy · SciPy · scikit-learn · XGBoost · SQLite · Streamlit · Plotly · Matplotlib ·
+pytest · ruff · GitHub Actions · Power BI (DAX, Power Query M)
+
+## Dataset
+
+[Steam Games Dataset](https://huggingface.co/datasets/FronkonGames/steam-games-dataset) by Fronkon Games
+(MIT), collected from the Steam Store API and SteamSpy. 124,146 games and 41 columns, releases up to early 2026;
+122,940 games remain after cleaning. Source, quality checks and the data dictionary are in
+[data/README.md](data/README.md).
+
 ## Results
 
 ### Market
@@ -142,7 +171,7 @@ A dark-theme Streamlit app with six views, in Arabic (RTL) and English:
 | View | Content |
 |---|---|
 | Market | KPIs, release and free-to-play trends, hit-rate trend with survivorship caveat |
-| Genres & pricing | Genre hit rates with Wilson CIs, price-band outcomes, rating distributions, statistical tests |
+| Genres & pricing | Genre hit rates with Wilson CIs, price-band hit rates with Wilson CIs, rating distributions, statistical tests |
 | Segments | Segment profiles, review × rating scatter, PCA projection |
 | Success estimator | Concept form → score, percentile among 2023 releases, price what-if curve, input validation |
 | Game explorer | Search by title or developer, sort by reviews, Wilson rating, price, date |
@@ -193,24 +222,30 @@ The cleaned data, model and metrics are committed, so the app runs without the p
 
 ## Testing
 
-`pytest` runs 22 tests, and `ruff check .` lints the code.
+`pytest` runs 23 tests, and `ruff check .` lints the code.
 
 - **Cleaning:** rules, the success rule and the Wilson bound.
 - **Leakage guards:** strictly-earlier prior releases, no post-launch columns in the feature matrix, temporal split ordering.
 - **SQL:** every query runs, integrity checks return zero, KPIs match pandas.
 - **Metrics and segments:** precision@K and segment naming.
 - **Predictor and app:** predictor validation, and an end-to-end run of every app view in both languages.
+- **Model compatibility:** fixed reference scores for the committed model on Python 3.12 and on 3.13+.
 
-CI runs lint, the unit tests, a reduced pipeline and the integration tests.
+CI runs lint, the unit tests, a reduced pipeline and the integration tests. A second workflow mimics Streamlit
+Community Cloud on Python 3.12, 3.13 and 3.14, and a weekly workflow checks that the live app responds.
 
 ## Power BI
 
-`dashboards/powerbi/` is a **build kit, not a PBIX**: DAX measures, Power Query M and a page plan. Export the CSVs with `python scripts/export_powerbi.py`.
+`dashboards/powerbi/` is a **build kit, not a PBIX**: DAX measures, Power Query M and a page plan. Export the CSVs with `python scripts/export_powerbi.py`. The
+report itself has not been built or tested here, because Power BI Desktop runs only on Windows.
 
 ## Deployment
 
-The app targets Streamlit Community Cloud (free): entry point `app/streamlit_app.py`, Python 3.12. The free
-tier sleeps after inactivity. The live link will be added after deployment.
+Live on Streamlit Community Cloud: [gamescope-analytics.streamlit.app](https://gamescope-analytics.streamlit.app).
+The entry point is `app/streamlit_app.py`. The cleaned data and the models are committed, so the app starts
+without downloading the raw data. The model was trained on the Python 3.12 pins; on Python 3.13+ newer
+scikit-learn and XGBoost wheels load it and give identical scores (checked by `tests/test_model_compat.py`).
+The free tier sleeps after inactivity, so the first load can take up to a minute.
 
 ## Limitations
 
@@ -232,6 +267,6 @@ tier sleeps after inactivity. The live link will be added after deployment.
 
 Code: MIT. Data: Fronkon Games Steam Games Dataset (MIT); game metadata belongs to publishers and Valve.
 
-**Ahmed Mesfer Aljabri**: Data Analyst · Business Intelligence · Artificial Intelligence
+**Ahmed Aljabri** · Data Analytics | Business Intelligence | Artificial Intelligence
 [GitHub](https://github.com/AAhmed339) · [Portfolio](https://aahmed339.github.io)
 
