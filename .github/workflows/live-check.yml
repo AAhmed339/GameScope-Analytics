@@ -1,12 +1,15 @@
 name: Live app check
 # Confirms the Streamlit Community Cloud deployment answers. A sleeping app still returns its wake-up page,
-# so this checks availability of the URL, not that the app is awake.
+# so this checks availability of the URL, not that the app is awake. Streamlit Cloud sets a session cookie
+# while redirecting, so curl keeps a cookie jar; without it the redirects loop.
 on:
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
   push:
     branches: [main]
+    paths: [".github/workflows/live-check.yml"]
+  pull_request:
     paths: [".github/workflows/live-check.yml"]
 permissions:
   contents: read
@@ -18,6 +21,10 @@ jobs:
       - name: Request the live app
         run: |
           url="https://gamescope-analytics.streamlit.app"
-          code=$(curl -sS -L -o /dev/null -w "%{http_code}" --max-time 60 "$url")
-          echo "$url answered HTTP $code"
+          jar=$(mktemp)
+          code=$(curl -sS -L -c "$jar" -b "$jar" --max-redirs 20 -o page.html -w "%{http_code} %{url_effective}" \
+                 --max-time 60 "$url")
+          echo "$url answered: $code"
+          grep -o "<title>[^<]*</title>" page.html || true
+          code=${code%% *}
           test "$code" = "200"
