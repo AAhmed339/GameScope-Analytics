@@ -193,24 +193,30 @@ The cleaned data, model and metrics are committed, so the app runs without the p
 
 ## Testing
 
-`pytest` runs 22 tests, and `ruff check .` lints the code.
+`pytest` runs 23 tests, and `ruff check .` lints the code.
 
 - **Cleaning:** rules, the success rule and the Wilson bound.
 - **Leakage guards:** strictly-earlier prior releases, no post-launch columns in the feature matrix, temporal split ordering.
 - **SQL:** every query runs, integrity checks return zero, KPIs match pandas.
 - **Metrics and segments:** precision@K and segment naming.
 - **Predictor and app:** predictor validation, and an end-to-end run of every app view in both languages.
+- **Model compatibility:** fixed reference scores for the committed model on Python 3.12 and on 3.13+.
 
-CI runs lint, the unit tests, a reduced pipeline and the integration tests.
+CI runs lint, the unit tests, a reduced pipeline and the integration tests. A second workflow mimics Streamlit
+Community Cloud on Python 3.12, 3.13 and 3.14, and a weekly workflow checks that the live app responds.
 
 ## Power BI
 
-`dashboards/powerbi/` is a **build kit, not a PBIX**: DAX measures, Power Query M and a page plan. Export the CSVs with `python scripts/export_powerbi.py`.
+`dashboards/powerbi/` is a **build kit, not a PBIX**: DAX measures, Power Query M and a page plan. Export the CSVs with `python scripts/export_powerbi.py`. The
+report itself has not been built or tested here, because Power BI Desktop runs only on Windows.
 
 ## Deployment
 
-The app targets Streamlit Community Cloud (free): entry point `app/streamlit_app.py`, Python 3.12. The free
-tier sleeps after inactivity. The live link will be added after deployment.
+Live on Streamlit Community Cloud: [gamescope-analytics.streamlit.app](https://gamescope-analytics.streamlit.app).
+The entry point is `app/streamlit_app.py`. The cleaned data and the models are committed, so the app starts
+without downloading the raw data. The model was trained on the Python 3.12 pins; on Python 3.13+ newer
+scikit-learn and XGBoost wheels load it and give identical scores (checked by `tests/test_model_compat.py`).
+The free tier sleeps after inactivity, so the first load can take up to a minute.
 
 ## Limitations
 

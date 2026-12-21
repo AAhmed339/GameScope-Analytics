@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -63,7 +64,13 @@ class GameConcept:
 def load(path: Path = PATHS.model) -> dict:
     if not path.exists():
         raise FileNotFoundError(f"{path} not found; run scripts/run_pipeline.py")
-    return joblib.load(path)
+    # The committed model was saved with scikit-learn 1.5.2 and XGBoost 2.1.3 (Python 3.12 pins). Python 3.13+
+    # installs scikit-learn 1.7.2 and XGBoost 3.1.3, which both warn on unpickling. Scores are identical across
+    # both versions; tests/test_model_compat.py checks reference scores, so real drift fails the build.
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message="Trying to unpickle estimator")
+        warnings.filterwarnings("ignore", message=".*If you are loading a serialized model")
+        return joblib.load(path)
 
 
 def predict(artifact: dict, concepts: list[GameConcept]) -> np.ndarray:
